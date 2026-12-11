@@ -1,4 +1,6 @@
 
+## 📝 Últimos posts do blog
+
 <!-- BLOG-POST-LIST:START -->
 - [ZERO](https://camadazeroblog.blogspot.com/2026/12/zero.html)
 - [Parte 2 — Os bastidores da automação Front-End: quando a simplicidade dá trabalho](https://camadazeroblog.blogspot.com/2026/10/parte-2-os-bastidores-da-automacao.html)
