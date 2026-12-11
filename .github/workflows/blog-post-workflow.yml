@@ -2,12 +2,12 @@ name: Latest blog post workflow
 
 on:
   schedule:
-    # Executa uma vez por dia, às 09:00 UTC (~06:00 em Santa Catarina, UTC-3)
-    - cron: '0 9 * * *'
-  workflow_dispatch: # permite disparo manual pela aba Actions
+    # Executa uma vez por dia às 09:00 UTC (~06:00 em Santa Catarina, UTC-3)
+    - cron: "0 9 * * *"
+  workflow_dispatch: # Permite disparo manual pela aba Actions
 
 permissions:
-  contents: write # necessário para o workflow commitar a mudança no README
+  contents: write # Necessário para o workflow commitar a atualização no README.md
 
 jobs:
   update-readme-with-blog:
@@ -20,7 +20,7 @@ jobs:
       - name: Pull in blog posts
         uses: gautamkrishnar/blog-post-workflow@v1
         with:
-          feed_list: "https://engenhariadesoftwarebossle.blogspot.com/feeds/posts/default?alt=rss"
+          feed_list: "https://camadazeroblog.blogspot.com/feeds/posts/default?alt=rss"
           max_post_count: 5
           readme_path: "./README.md"
           commit_message: "docs(readme): atualiza últimos posts do blog"
