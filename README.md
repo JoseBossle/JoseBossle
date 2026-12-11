@@ -1,27 +1,3 @@
-## 📝 Últimos posts do blog
-name: Atualizar posts do Camada Zero no README
-
-on:
-  schedule:
-    - cron: "0 */6 * * *"
-  workflow_dispatch:
-
-permissions:
-  contents: write
-
-jobs:
-  update-readme:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout do repositório
-        uses: actions/checkout@v4
-
-      - name: Sincronizar feed do Blogger no README
-        uses: gautamkrishnar/blog-post-workflow@v1
-        with:
-          feed_list: "https://camadazeroblog.blogspot.com/feeds/posts/default?alt=rss"
-          readme_path: "README.md"
-          commit_message: "chore: atualiza lista de artigos do Camada Zero"
 
 <!-- BLOG-POST-LIST:START -->
 - [ZERO](https://camadazeroblog.blogspot.com/2026/12/zero.html)
