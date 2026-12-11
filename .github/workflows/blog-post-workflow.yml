@@ -1,26 +1,26 @@
-name: Latest blog post workflow
+name: Camada Zero - Atualizar posts no README
 
 on:
   schedule:
-    # Executa uma vez por dia às 09:00 UTC (~06:00 em Santa Catarina, UTC-3)
+    # Executa diariamente às 09:00 UTC (~06:00 no horário de Brasília/SC, UTC-3)
     - cron: "0 9 * * *"
-  workflow_dispatch: # Permite disparo manual pela aba Actions
+  workflow_dispatch: # Permite disparo manual para testes e validações
 
+# Privilégio mínimo: permite apenas gravar no conteúdo do repositório
 permissions:
-  contents: write # Necessário para o workflow commitar a atualização no README.md
+  contents: write
 
 jobs:
-  update-readme-with-blog:
-    name: Atualiza o README com os últimos posts do blog
+  sync-camada-zero:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout do repositório
         uses: actions/checkout@v4
 
-      - name: Pull in blog posts
+      - name: Sincronizar artigos do Camada Zero no README.md
         uses: gautamkrishnar/blog-post-workflow@v1
         with:
           feed_list: "https://camadazeroblog.blogspot.com/feeds/posts/default?alt=rss"
           max_post_count: 5
           readme_path: "./README.md"
-          commit_message: "docs(readme): atualiza últimos posts do blog"
+          commit_message: "chore(readme): sincroniza artigos do blog Camada Zero"
