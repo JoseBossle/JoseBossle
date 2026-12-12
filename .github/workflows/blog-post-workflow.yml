@@ -20,7 +20,22 @@ jobs:
       - name: Sincronizar artigos do Camada Zero no README.md
         uses: gautamkrishnar/blog-post-workflow@v1
         with:
+
+
+
+
+
+
+
+
+
+               with:
           feed_list: "https://camadazeroblog.blogspot.com/feeds/posts/default?alt=rss"
+          max_post_count: 5
+          readme_path: "./README.md"
+          commit_message: "chore(readme): sincroniza artigos do blog Camada Zero"
+          retry_count: 3
+          retry_wait_time: 10
           max_post_count: 5
           readme_path: "./README.md"
           commit_message: "chore(readme): sincroniza artigos do blog Camada Zero"
