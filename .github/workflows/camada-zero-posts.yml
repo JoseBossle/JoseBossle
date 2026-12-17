@@ -1,0 +1,26 @@
+name: Camada Zero - Atualizar posts no README
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Sincronizar artigos do Camada Zero
+        uses: gautamkrishnar/blog-post-workflow@v1
+        with:
+          feed_list: "https://camadazeroblog.blogspot.com/feeds/posts/default"
+          max_post_count: "5"
+          readme_path: "./README.md"
+          commit_message: "chore(readme): atualiza posts do Camada Zero"
+          retry_count: "3"
+          retry_wait_time: "10"
