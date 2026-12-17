@@ -2,9 +2,5 @@
 ## 📝 Últimos posts do blog
 
 <!-- BLOG-POST-LIST:START -->
-- [ZERO](https://camadazeroblog.blogspot.com/2026/12/zero.html)
-- [Parte 2 — Os bastidores da automação Front-End: quando a simplicidade dá trabalho](https://camadazeroblog.blogspot.com/2026/10/parte-2-os-bastidores-da-automacao.html)
-- [PARTE 1: A Ilusão da Simplicidade nas Interfaces Modernas](https://camadazeroblog.blogspot.com/2026/10/parte-1-ilusao-da-simplicidade-nas.html)
-- [Do funciona na minha máquina ao está no ar: uma pequena automação para quem cria projetos](https://camadazeroblog.blogspot.com/2026/09/do-funciona-na-minha-maquina-ao-esta-no.html)
-- [Automação de Software: quando a complexidade desaparece para o usuário](https://camadazeroblog.blogspot.com/2026/09/automacao-de-software-quando.html)
+- [Quando a porta não abre, construa a chave](https://camadazeroblog.blogspot.com/2026/12/quando-porta-nao-abre-construa-chave.html)
 <!-- BLOG-POST-LIST:END -->
