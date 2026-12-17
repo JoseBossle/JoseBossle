@@ -15,12 +15,107 @@ jobs:
       - name: Checkout do repositório
         uses: actions/checkout@v4
 
-      - name: Sincronizar artigos do Camada Zero
-        uses: gautamkrishnar/blog-post-workflow@v1
-        with:
-          feed_list: "https://camadazeroblog.blogspot.com/feeds/posts/default"
-          max_post_count: "5"
-          readme_path: "./README.md"
-          commit_message: "chore(readme): atualiza posts do Camada Zero"
-          retry_count: "3"
-          retry_wait_time: "10"
+      - name: Atualizar lista de posts no README.md
+        env:
+          BLOG_URL: "https://camadazeroblog.blogspot.com/"
+          MAX_POSTS: "5"
+        run: |
+          python3 - <<'EOF'
+          import os
+          import re
+          import urllib.request
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin, urlparse
+
+          blog_url = os.environ["BLOG_URL"]
+          max_posts = int(os.environ.get("MAX_POSTS", "5"))
+          base_host = urlparse(blog_url).netloc
+
+          req = urllib.request.Request(
+              blog_url,
+              headers={"User-Agent": "Mozilla/5.0 (GitHub-Actions-Camada-Zero)"}
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              html = resp.read().decode("utf-8", errors="replace")
+
+          class PostLinkParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.in_a = False
+                  self.href = ""
+                  self.text_parts = []
+                  self.posts = []
+                  self.seen = set()
+
+              def handle_starttag(self, tag, attrs):
+                  if tag == "a":
+                      attrs_dict = dict(attrs)
+                      href = attrs_dict.get("href", "").strip()
+                      full_url = urljoin(blog_url, href)
+                      parsed = urlparse(full_url)
+                      # Filtra URLs de postagens do Blogger no mesmo domínio (ex.: /2026/12/titulo.html)
+                      if (
+                          parsed.netloc == base_host
+                          and re.match(r"^/\d{4}/\d{2}/[^/]+\.html$", parsed.path)
+                      ):
+                          self.in_a = True
+                          self.href = f"{parsed.scheme}://{parsed.netloc}{parsed.path}"
+                          self.text_parts = []
+
+              def handle_data(self, data):
+                  if self.in_a:
+                      self.text_parts.append(data)
+
+              def handle_endtag(self, tag):
+                  if tag == "a" and self.in_a:
+                      title = " ".join("".join(self.text_parts).split()).strip()
+                      if title and self.href not in self.seen:
+                          self.seen.add(self.href)
+                          self.posts.append((title, self.href))
+                      self.in_a = False
+                      self.href = ""
+                      self.text_parts = []
+
+          parser = PostLinkParser()
+          parser.feed(html)
+          selected = parser.posts[:max_posts]
+
+          if not selected:
+              raise RuntimeError("Nenhuma postagem encontrada na página inicial do blog.")
+
+          lines = "\n".join(f"- [{title}]({url})" for title, url in selected)
+          replacement = (
+              f"<!-- BLOG-POST-LIST:START -->\n"
+              f"{lines}\n"
+              f"<!-- BLOG-POST-LIST:END -->"
+          )
+
+          readme_path = "README.md"
+          with open(readme_path, "r", encoding="utf-8") as f:
+              content = f.read()
+
+          pattern = re.compile(
+              r"<!-- BLOG-POST-LIST:START -->.*?<!-- BLOG-POST-LIST:END -->",
+              re.DOTALL,
+          )
+          if not pattern.search(content):
+              raise RuntimeError("Marcadores BLOG-POST-LIST não encontrados no README.md.")
+
+          new_content = pattern.sub(replacement, content, count=1)
+          if new_content != content:
+              with open(readme_path, "w", encoding="utf-8") as f:
+                  f.write(new_content)
+              print("README.md atualizado com novos posts.")
+          else:
+              print("Nenhuma alteração nos posts do README.md.")
+          EOF
+
+      - name: Commit se houver alterações no README.md
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet README.md; then
+            git add README.md
+            git commit -m "chore(readme): atualiza posts do Camada Zero"
+            git push
+          fi
