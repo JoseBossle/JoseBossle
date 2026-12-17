@@ -6,7 +6,7 @@ on:
     - cron: "0 9 * * *"
   workflow_dispatch: # Permite disparo manual para testes e validações
 
-# Privilégio mínimo: permite apenas gravar no conteúdo do repositório
+# Privilégio mínimo (Least Privilege): permite apenas gravar no conteúdo do repositório
 permissions:
   contents: write
 
@@ -20,22 +20,10 @@ jobs:
       - name: Sincronizar artigos do Camada Zero no README.md
         uses: gautamkrishnar/blog-post-workflow@v1
         with:
-
-
-
-
-
-
-
-
-
-               with:
+          # Certifique-se de que o subdomínio corresponde exatamente ao novo link do blog
           feed_list: "https://camadazeroblog.blogspot.com/feeds/posts/default?alt=rss"
-          max_post_count: 5
+          max_post_count: "5"
           readme_path: "./README.md"
           commit_message: "chore(readme): sincroniza artigos do blog Camada Zero"
-          retry_count: 3
-          retry_wait_time: 10
-          max_post_count: 5
-          readme_path: "./README.md"
-          commit_message: "chore(readme): sincroniza artigos do blog Camada Zero"
+          retry_count: "3"
+          retry_wait_time: "10"
